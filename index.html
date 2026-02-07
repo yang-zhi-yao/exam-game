@@ -1,0 +1,185 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中考冲刺模拟游戏</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 游戏标题 -->
+        <header>
+            <h1><i class="fas fa-graduation-cap"></i> 中考冲刺模拟游戏</h1>
+            <div class="mode-switch">
+                <button id="modeToggle">
+                    <i class="fas fa-moon"></i> 夜间模式
+                </button>
+            </div>
+        </header>
+
+        <!-- 游戏主界面 -->
+        <main>
+            <!-- 开始界面 -->
+            <div id="startScreen" class="screen active">
+                <div class="start-card">
+                    <div class="icon-header">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h2>欢迎来到中考冲刺模拟</h2>
+                    <p class="game-description">
+                        距离中考仅剩14周！在这最后的冲刺阶段，你将面临各种选择：<br>
+                        上课听讲还是开小差？认真跑操还是偷偷偷懒？放学后是补课、玩耍还是睡觉？<br>
+                        你的每一个决定都将影响最终的中考成绩！
+                    </p>
+                    
+                    <div class="input-group">
+                        <label for="playerName"><i class="fas fa-user"></i> 请输入你的姓名：</label>
+                        <input type="text" id="playerName" placeholder="请输入姓名">
+                    </div>
+                    <button id="startGame" class="btn-primary">
+                        <i class="fas fa-play"></i> 开始游戏
+                    </button>
+                </div>
+            </div>
+
+            <!-- 游戏界面 -->
+            <div id="gameScreen" class="screen">
+                <!-- 状态栏 -->
+                <div class="status-bar">
+                    <div class="week-info">
+                        <span id="weekDisplay">第1周</span>
+                        <span id="dayDisplay">星期一</span>
+                    </div>
+                    <div class="stats">
+                        <div class="stat">
+                            <i class="fas fa-bolt"></i>
+                            <span>精力: <span id="energy">100</span>/100</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-heart"></i>
+                            <span>心态: <span id="mood">100</span>/100</span>
+                        </div>
+                        <div class="stat">
+                            <i class="fas fa-running"></i>
+                            <span>身体素质: <span id="fitness">80</span></span>
+                        </div>
+                        <div class="stat special" id="specialTalentIndicator" style="display: none;">
+                            <i class="fas fa-crown"></i>
+                            <span>特殊天赋</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 科目成绩显示 -->
+                <div class="subjects-panel">
+                    <h3><i class="fas fa-book-open"></i> 科目成绩</h3>
+                    <div class="subjects-grid">
+                        <div class="subject-card" id="chineseCard">
+                            <h4>语文</h4>
+                            <div class="score" id="chineseScore">70/120</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="chineseProgress"></div>
+                            </div>
+                        </div>
+                        <div class="subject-card" id="mathCard">
+                            <h4>数学</h4>
+                            <div class="score" id="mathScore">50/120</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="mathProgress"></div>
+                            </div>
+                        </div>
+                        <div class="subject-card" id="englishCard">
+                            <h4>英语</h4>
+                            <div class="score" id="englishScore">30/120</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="englishProgress"></div>
+                            </div>
+                        </div>
+                        <div class="subject-card" id="physicsCard">
+                            <h4>物理</h4>
+                            <div class="score" id="physicsScore">60/100</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="physicsProgress"></div>
+                            </div>
+                        </div>
+                        <div class="subject-card" id="chemistryCard">
+                            <h4>化学</h4>
+                            <div class="score" id="chemistryScore">70/100</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="chemistryProgress"></div>
+                            </div>
+                        </div>
+                        <div class="subject-card" id="moralityCard">
+                            <h4>道法</h4>
+                            <div class="score" id="moralityScore">80/100</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="moralityProgress"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 事件日志 -->
+                <div class="event-log">
+                    <h3><i class="fas fa-scroll"></i> 事件日志</h3>
+                    <div class="log-content" id="eventLog">
+                        <div class="log-entry">游戏开始！请输入姓名开始游戏。</div>
+                    </div>
+                </div>
+
+                <!-- 操作面板 -->
+                <div class="action-panel" id="actionPanel">
+                    <h3><i class="fas fa-gamepad"></i> 操作面板</h3>
+                    <div class="actions" id="actions">
+                        <!-- 操作按钮将动态生成 -->
+                    </div>
+                </div>
+
+                <!-- 考试面板（隐藏） -->
+                <div class="exam-panel" id="examPanel" style="display: none;">
+                    <h3><i class="fas fa-file-alt"></i> 模拟考试</h3>
+                    <div class="exam-info" id="examInfo"></div>
+                    <div class="exam-subjects" id="examSubjects"></div>
+                    <div class="exam-actions" id="examActions"></div>
+                </div>
+
+                <!-- 体育考试面板（隐藏） -->
+                <div class="pe-exam-panel" id="peExamPanel" style="display: none;">
+                    <h3><i class="fas fa-running"></i> 体育中考</h3>
+                    <div class="pe-info" id="peInfo"></div>
+                    <div class="pe-result" id="peResult"></div>
+                    <button id="peContinue" class="btn-primary">继续</button>
+                </div>
+
+                <!-- 最终结果面板（隐藏） -->
+                <div class="result-panel" id="resultPanel" style="display: none;">
+                    <h3><i class="fas fa-trophy"></i> 中考结果</h3>
+                    <div class="final-scores" id="finalScores"></div>
+                    <div class="result-message" id="resultMessage"></div>
+                    <button id="restartGame" class="btn-primary">重新开始</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- 游戏说明 -->
+        <footer>
+            <div class="instructions">
+                <h4><i class="fas fa-info-circle"></i> 游戏说明</h4>
+                <ul>
+                    <li>游戏共14周，每周5天，最后一周中考</li>
+                    <li>第4周进行体育中考，分为A、B、C、D四个等级</li>
+                    <li>精力为0持续一天会猝死，心态低于30时精力额外减少10%</li>
+                    <li>偶数周进行模拟考试，考试成绩受精力和心态影响</li>
+                </ul>
+            </div>
+            <div class="copyright">
+                <p>© 2026 中考冲刺模拟游戏 | 仅供娱乐</p>
+            </div>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

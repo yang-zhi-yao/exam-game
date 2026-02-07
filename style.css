@@ -1,0 +1,580 @@
+﻿/* 基础样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+    line-height: 1.6;
+    background-color: #f5f7fa;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 夜间模式 */
+body.night-mode {
+    background-color: #1a1a2e;
+    color: #e6e6e6;
+}
+
+body.night-mode .start-card,
+body.night-mode .status-bar,
+body.night-mode .subjects-panel,
+body.night-mode .event-log,
+body.night-mode .action-panel,
+body.night-mode .exam-panel,
+body.night-mode .pe-exam-panel,
+body.night-mode .result-panel {
+    background-color: #16213e;
+    border-color: #0f3460;
+}
+
+body.night-mode .subject-card {
+    background-color: #0f3460;
+}
+
+body.night-mode .log-entry {
+    background-color: #0f3460;
+}
+
+/* 标题栏 */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #4a6fa5;
+}
+
+h1 {
+    color: #2c3e50;
+}
+
+body.night-mode h1 {
+    color: #64dfdf;
+}
+
+.mode-switch button {
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.mode-switch button:hover {
+    background-color: #3a5a80;
+}
+
+/* 屏幕切换 */
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+}
+
+/* 开始界面 */
+.start-card {
+    background-color: white;
+    border-radius: 15px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.icon-header {
+    font-size: 60px;
+    color: #4a6fa5;
+    margin-bottom: 20px;
+}
+
+.game-description {
+    margin: 20px 0;
+    line-height: 1.8;
+    color: #555;
+}
+
+body.night-mode .game-description {
+    color: #b8b8b8;
+}
+
+.special-names {
+    background-color: #fff8e1;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 20px 0;
+    border-left: 4px solid #ffc107;
+}
+
+body.night-mode .special-names {
+    background-color: #2d3748;
+    border-left-color: #f6ad55;
+}
+
+.special-names h3 {
+    color: #d97706;
+    margin-bottom: 5px;
+}
+
+.note {
+    font-size: 0.9em;
+    color: #666;
+    margin-top: 5px;
+}
+
+body.night-mode .note {
+    color: #a0aec0;
+}
+
+.input-group {
+    margin: 25px 0;
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+body.night-mode .input-group label {
+    color: #e2e8f0;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.input-group input:focus {
+    border-color: #4a6fa5;
+    outline: none;
+}
+
+/* 按钮样式 */
+.btn-primary {
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #3a5a80;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+.btn-success {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+}
+
+.btn-warning {
+    background-color: #ffc107;
+    color: #212529;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-warning:hover {
+    background-color: #e0a800;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+}
+
+/* 游戏界面 */
+.status-bar {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.week-info {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.stats {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #f8f9fa;
+    padding: 8px 15px;
+    border-radius: 6px;
+}
+
+body.night-mode .stat {
+    background-color: #2d3748;
+}
+
+.stat.special {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+body.night-mode .stat.special {
+    background-color: #453411;
+    color: #f6ad55;
+}
+
+/* 科目面板 */
+.subjects-panel {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.subjects-panel h3 {
+    margin-bottom: 20px;
+    color: #2c3e50;
+}
+
+.subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.subject-card {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.subject-card:hover {
+    transform: translateY(-3px);
+}
+
+.subject-card h4 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.score {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #4a6fa5;
+}
+
+.progress-bar {
+    height: 8px;
+    background-color: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #4a6fa5;
+    border-radius: 4px;
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+/* 事件日志 */
+.event-log {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.event-log h3 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.log-entry {
+    background-color: #f8f9fa;
+    padding: 10px 15px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    border-left: 4px solid #4a6fa5;
+}
+
+body.night-mode .log-entry {
+    background-color: #2d3748;
+    border-left-color: #64dfdf;
+}
+
+/* 操作面板 */
+.action-panel {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.action-panel h3 {
+    margin-bottom: 15px;
+    color: #2c3e50;
+}
+
+.actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+.actions button {
+    padding: 12px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* 考试面板 */
+.exam-panel,
+.pe-exam-panel,
+.result-panel {
+    background-color: white;
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.exam-info {
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.exam-subjects {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.exam-subject {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.exam-score {
+    font-size: 24px;
+    font-weight: 700;
+    color: #4a6fa5;
+    margin: 10px 0;
+}
+
+.exam-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+/* 体育考试 */
+.pe-info {
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.pe-result {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.grade-A { color: #28a745; }
+.grade-B { color: #17a2b8; }
+.grade-C { color: #ffc107; }
+.grade-D { color: #dc3545; }
+
+/* 最终结果 */
+.final-scores {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.final-subject {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.result-message {
+    text-align: center;
+    font-size: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+body.night-mode .success {
+    background-color: #1a472a;
+    color: #90ee90;
+}
+
+.failure {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+body.night-mode .failure {
+    background-color: #4a1c1c;
+    color: #f8a0a0;
+}
+
+/* 页脚 */
+footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #dee2e6;
+}
+
+.instructions h4 {
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.instructions ul {
+    padding-left: 20px;
+    margin-bottom: 20px;
+}
+
+.instructions li {
+    margin-bottom: 5px;
+}
+
+.copyright {
+    text-align: center;
+    color: #6c757d;
+    font-size: 14px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .start-card {
+        padding: 20px;
+    }
+    
+    .subjects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .actions {
+        grid-template-columns: 1fr;
+    }
+    
+    .stats {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .subjects-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
